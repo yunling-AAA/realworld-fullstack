@@ -1,10 +1,13 @@
 from fastapi import FastAPI
 
+from app.api.users import router as users_router
+
 app = FastAPI(
     title="RealWorld API",
     version="0.1.0",
     description="Backend API for the RealWorld full-stack application.",
 )
+app.include_router(users_router)
 
 
 @app.get("/api/health", tags=["system"])
