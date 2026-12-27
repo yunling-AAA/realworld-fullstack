@@ -36,3 +36,17 @@ class AuthUser(UserPublic):
 
 class AuthResponse(BaseModel):
     user: AuthUser
+
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=1, max_length=128)
+
+    @field_validator("email")
+    @classmethod
+    def normalize_email(cls, value: EmailStr) -> str:
+        return str(value).lower()
+
+
+class LoginRequest(BaseModel):
+    user: UserLogin
