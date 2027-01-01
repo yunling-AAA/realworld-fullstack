@@ -11,7 +11,7 @@ from app.security import create_access_token, hash_password, verify_password
 router = APIRouter(prefix="/api/users", tags=["users"])
 
 
-def _build_auth_response(user: User) -> AuthResponse:
+def build_auth_response(user: User) -> AuthResponse:
     return AuthResponse(
         user=AuthUser(
             email=user.email,
@@ -42,7 +42,7 @@ def register_user(payload: RegisterRequest, db: Session = Depends(get_db)) -> Au
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email or username already registered") from exc
 
     db.refresh(user)
-    return _build_auth_response(user)
+    return build_auth_response(user)
 
 
 @router.post("/login", response_model=AuthResponse)
@@ -55,4 +55,5 @@ def login_user(payload: LoginRequest, db: Session = Depends(get_db)) -> AuthResp
             detail="Invalid email or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    return _build_auth_response(user)
+    return build_auth_response(user)
+
